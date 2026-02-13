@@ -1,0 +1,690 @@
+:root {
+    --bg-sky: #BFEAF5;
+    --bg-ground: #E8F5E9;
+    --primary-pink: #FFB7B2;
+    --primary-dark-pink: #FF9E99;
+    --text-color: #4A4A4A;
+    --white: #ffffff;
+    --pixel-font: 'Press Start 2P', cursive;
+    --cute-font: 'Fredoka', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--cute-font);
+    background-color: var(--bg-sky);
+    color: var(--text-color);
+    overflow: hidden;
+    /* Prevent scrolling */
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Utilities */
+.hidden {
+    display: none !important;
+}
+
+.cute-btn {
+    background-color: var(--primary-pink);
+    border: 4px solid var(--white);
+    border-radius: 20px;
+    padding: 10px 20px;
+    font-family: var(--pixel-font);
+    font-size: 1rem;
+    color: var(--white);
+    cursor: pointer;
+    box-shadow: 0 4px 0 var(--primary-dark-pink);
+    transition: transform 0.1s;
+    text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.2);
+}
+
+.cute-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 var(--primary-dark-pink);
+}
+
+/* Loading Screen */
+#loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 9999;
+    background-color: var(--primary-pink);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 1s ease-out;
+}
+
+.pixel-heart {
+    width: 64px;
+    height: 64px;
+    background-color: red;
+    box-shadow: -10px 0 0 red, 10px 0 0 red, 0 -10px 0 red, 0 10px 0 red;
+    /* Placeholder for actual pixel heart CSS, uses a simple block for now */
+    animation: pulse 1s infinite;
+    position: relative;
+    /* Real pixel art approach often uses box-shadows on a 1px div, 
+       but for simplicity/scale let's use an SVG or a complex box-shadow later.
+       For now, a simple pulsing heart shape. */
+}
+
+/* A better CSS pixel heart helper */
+.pixel-heart {
+    background-color: transparent;
+    width: 10px;
+    height: 10px;
+    box-shadow:
+        20px 10px #ff0000, 30px 10px #ff0000,
+        10px 20px #ff0000, 40px 20px #ff0000,
+        10px 30px #ff0000, 40px 30px #ff0000,
+        20px 40px #ff0000, 30px 40px #ff0000,
+        20px 50px #ff0000, 30px 50px #ff0000;
+    /* Very simplified "heart" shape via box-shadow */
+    transform: scale(4);
+    margin-bottom: 40px;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(4);
+    }
+
+    50% {
+        transform: scale(4.5);
+    }
+
+    100% {
+        transform: scale(4);
+    }
+}
+
+.loading-text {
+    font-family: var(--pixel-font);
+    color: var(--white);
+    margin-top: 20px;
+}
+
+/* Game Container - Layout */
+#game-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    opacity: 0;
+    transition: opacity 1s ease-in;
+}
+
+/* We need to ensure opacity 1 is active when class 'hidden' is removed from logic */
+#game-container.fade-in {
+    opacity: 1;
+}
+
+#ui-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 100;
+    pointer-events: none;
+    /* Let clicks pass through to game if needed, but panels catch them */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.panel {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 30px;
+    border-radius: 20px;
+    border: 4px solid var(--primary-pink);
+    text-align: center;
+    pointer-events: auto;
+    max-width: 90%;
+    width: 400px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.panel h1,
+.panel h2 {
+    color: var(--primary-dark-pink);
+    margin-bottom: 20px;
+}
+
+/* Custom Toast Notification */
+#toast {
+    position: fixed;
+    top: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--white);
+    border: 4px solid var(--primary-pink);
+    color: var(--text-color);
+    padding: 15px 30px;
+    border-radius: 50px;
+    font-family: var(--pixel-font);
+    font-size: 0.8rem;
+    z-index: 2000;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    opacity: 0;
+    transition: opacity 0.5s, transform 0.5s;
+    pointer-events: none;
+    white-space: nowrap;
+    /* Force single line */
+}
+
+#toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(10px);
+}
+
+
+/* Camera UI */
+.camera-preview {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    /* Circle clip */
+    border: 5px solid var(--primary-pink);
+    overflow: hidden;
+    margin: 0 auto 20px;
+    position: relative;
+    background: #000;
+}
+
+/* Quiz UI */
+.options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.option-btn {
+    background-color: var(--white);
+    color: var(--text-color);
+    border-color: var(--primary-pink);
+    font-size: 0.9rem;
+    padding: 15px;
+}
+
+.option-btn:hover {
+    background-color: var(--primary-pink);
+    color: var(--white);
+    transform: scale(1.05);
+}
+
+.progress-bar-container {
+    width: 100%;
+    height: 10px;
+    background: #eee;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+#progress-bar {
+    width: 0%;
+    height: 100%;
+    background: #81C784;
+    /* Green for go! */
+    transition: width 0.5s ease;
+}
+
+/* Animations */
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-10px);
+    }
+
+    75% {
+        transform: translateX(10px);
+    }
+}
+
+.shake {
+    animation: shake 0.5s;
+}
+
+@keyframes hop {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-30px);
+    }
+}
+
+.hop {
+    animation: hop 0.5s;
+}
+
+#flower {
+    position: absolute;
+    font-size: 40px;
+    z-index: 20;
+    transition: transform 1s;
+    transform: scale(0);
+}
+
+.bloom {
+    transform: scale(1.5) !important;
+    animation: sway 2s infinite ease-in-out;
+}
+
+@keyframes sway {
+
+    0%,
+    100% {
+        transform: rotate(-10deg) scale(1.5);
+    }
+
+    50% {
+        transform: rotate(10deg) scale(1.5);
+    }
+}
+
+video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transform: scaleX(-1);
+    /* Mirror the camera feed */
+}
+
+canvas {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    /* Ensure no extra space */
+}
+
+
+
+/* Ensure hidden class works on these specific elements if they have higher specificity elsewhere (none currently, but good practice) */
+video.hidden,
+canvas.hidden {
+    display: none !important;
+}
+
+/* Background Layers */
+.background-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.ground {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 12%;
+    background-color: var(--bg-ground);
+    border-top: 4px solid #81C784;
+    /* Grass line */
+}
+
+/* Pixel Art Mountains using box-shadows or clip-path */
+.mountains {
+    position: absolute;
+    bottom: 12%;
+    width: 100%;
+    height: 40%;
+    /* Using a repeating linear gradient to simulate pixel jaggedness */
+    background:
+        linear-gradient(45deg, #9FA8DA 50%, transparent 50%) 0 0,
+        linear-gradient(-45deg, #7986CB 50%, transparent 50%) 0 0;
+    background-size: 40px 40px;
+    /* Size of "pixels" */
+    background-repeat: repeat-x;
+    opacity: 0.6;
+}
+
+/* Adding a second layer of mountains for depth */
+.mountains::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: -20px;
+    width: 110%;
+    height: 100%;
+    background:
+        linear-gradient(45deg, #C5CAE9 30%, transparent 30%) 0 0,
+        linear-gradient(-45deg, #9FA8DA 30%, transparent 30%) 0 0;
+    background-size: 80px 80px;
+    background-repeat: repeat-x;
+    z-index: -1;
+}
+
+/* Third layer for more detail */
+.mountains::before {
+    content: '';
+    position: absolute;
+    bottom: -20px;
+    left: -10px;
+    width: 110%;
+    height: 60%;
+    background:
+        linear-gradient(45deg, #7986CB 20%, transparent 20%) 0 0,
+        linear-gradient(-45deg, #5C6BC0 20%, transparent 20%) 0 0;
+    background-size: 120px 120px;
+    background-repeat: repeat-x;
+    z-index: -2;
+    opacity: 0.4;
+}
+
+/* Clouds */
+.clouds {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.cloud {
+    position: absolute;
+    background: var(--white);
+    border-radius: 20px;
+    opacity: 0.9;
+    animation: float infinite linear;
+}
+
+/* Make clouds look fluffy with pseudo-elements */
+.cloud::before,
+.cloud::after {
+    content: '';
+    position: absolute;
+    background: var(--white);
+    border-radius: 50%;
+}
+
+.cloud.small {
+    width: 60px;
+    height: 20px;
+    top: 20%;
+    animation-duration: 20s;
+}
+
+.cloud.small::before {
+    width: 30px;
+    height: 30px;
+    top: -15px;
+    left: 10px;
+}
+
+.cloud.small::after {
+    width: 20px;
+    height: 20px;
+    top: -10px;
+    left: 30px;
+}
+
+.cloud.medium {
+    width: 100px;
+    height: 30px;
+    top: 10%;
+    animation-duration: 35s;
+    animation-delay: -10s;
+}
+
+.cloud.medium::before {
+    width: 50px;
+    height: 50px;
+    top: -25px;
+    left: 15px;
+}
+
+.cloud.medium::after {
+    width: 40px;
+    height: 40px;
+    top: -15px;
+    left: 50px;
+}
+
+.cloud.large {
+    width: 140px;
+    height: 40px;
+    top: 15%;
+    animation-duration: 50s;
+    animation-delay: -20s;
+    /* Adjusted delay for better flow */
+}
+
+.cloud.large::before {
+    width: 70px;
+    height: 70px;
+    top: -35px;
+    left: 20px;
+}
+
+.cloud.large::after {
+    width: 60px;
+    height: 60px;
+    top: -30px;
+    left: 60px;
+}
+
+@keyframes float {
+    from {
+        transform: translateX(-20vw);
+        /* Start off-screen left */
+    }
+
+    to {
+        transform: translateX(120vw);
+        /* End off-screen right */
+    }
+}
+
+/* Updated Pixel Heart for Loading - 8-bit style */
+/* Heart Container for perfect centering */
+.heart-container {
+    width: 64px;
+    height: 60px;
+    margin-bottom: 20px;
+    animation: pulse 0.8s infinite alternate;
+}
+
+.pixel-heart-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    /* No transforms needed here, SVG handles drawing */
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+
+    100% {
+        transform: scale(1.1);
+    }
+}
+
+/* Scene */
+.scene {
+    position: absolute;
+    bottom: 11%;
+    /* Sit on the grass */
+    left: 0;
+    width: 100%;
+    height: 300px;
+    z-index: 10;
+    display: flex;
+    justify-content: flex-start;
+    /* Changed to start to allow absolute positioning control */
+    align-items: flex-end;
+}
+
+/* Avatar positioning needs to be relative to the scene now, but we want them to move specifically */
+#user-avatar {
+    position: absolute;
+    left: 10%;
+    bottom: 20px;
+}
+
+#host-avatar {
+    position: absolute;
+    left: 80%;
+    /* Started at 80% to give room to move closer */
+    bottom: 20px;
+}
+
+.head-wrapper {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid #000;
+    background: white;
+    z-index: 2;
+}
+
+.head-placeholder {
+    width: 100%;
+    height: 100%;
+    background: #ddd;
+}
+
+/* New Image Based Stickman Body */
+.avatar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.body-stickman-img {
+    width: 60px;
+    height: auto;
+    margin-top: -10px;
+    /* Overlap slightly with head so it looks connected */
+    z-index: 1;
+}
+
+/* Mobile Responsiveness */
+/* Flower Animation */
+#flower {
+    position: absolute;
+    font-size: 50px;
+    z-index: 5;
+    bottom: 120px;
+    /* Above heads */
+    left: 50%;
+    /* Default, overridden by JS */
+    transform: translateX(-50%) scale(0);
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+#flower.bloom {
+    transform: translateX(-50%) scale(1);
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .panel {
+        width: 90%;
+        padding: 15px;
+        position: absolute;
+        top: 20%;
+        /* Push higher significantly */
+        transform: translateY(0);
+        /* Remove center transform vertically */
+        margin-top: 0;
+        z-index: 1000;
+        /* Ensure on top */
+    }
+
+    #ui-layer {
+        align-items: flex-start;
+        /* Align to top instead of center */
+        padding-top: 0;
+    }
+
+    h1 {
+        font-size: 1.2rem;
+        margin-bottom: 10px;
+    }
+
+    h2 {
+        font-size: 1rem;
+        margin-bottom: 10px;
+    }
+
+    .cute-btn {
+        padding: 8px 16px;
+        font-size: 0.8rem;
+    }
+
+    .options-grid {
+        grid-template-columns: 1fr;
+        /* Stack options */
+        gap: 8px;
+        margin-top: 10px;
+    }
+
+    .option-btn {
+        padding: 10px;
+    }
+
+    /* Scale down scene elements */
+    .scene {
+        height: 250px;
+        bottom: 5%;
+        /* Bring scene down a bit */
+    }
+
+
+
+    .head-wrapper {
+        width: 60px;
+        height: 60px;
+    }
+
+    .body-stickman-img {
+        width: 40px;
+        margin-top: -5px;
+    }
+
+    #flower {
+        font-size: 30px;
+    }
+
+    /* Adjust avatars closer for small screens */
+    #user-avatar {
+        left: 5%;
+    }
+
+    #host-avatar {
+        left: 70%;
+    }
+}

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suju's World</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;600&family=Press+Start+2P&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="heart-container">
+            <!-- Perfect 8-bit Pixel Heart matching reference -->
+            <svg class="pixel-heart-svg" viewBox="0 0 16 15" xmlns="http://www.w3.org/2000/svg">
+                <!-- Black outline pixels -->
+                <rect x="2" y="0" width="1" height="1" fill="#000" />
+                <rect x="3" y="0" width="1" height="1" fill="#000" />
+                <rect x="4" y="0" width="1" height="1" fill="#000" />
+                <rect x="11" y="0" width="1" height="1" fill="#000" />
+                <rect x="12" y="0" width="1" height="1" fill="#000" />
+                <rect x="13" y="0" width="1" height="1" fill="#000" />
+
+                <rect x="1" y="1" width="1" height="1" fill="#000" />
+                <rect x="5" y="1" width="1" height="1" fill="#000" />
+                <rect x="10" y="1" width="1" height="1" fill="#000" />
+                <rect x="14" y="1" width="1" height="1" fill="#000" />
+
+                <rect x="0" y="2" width="1" height="1" fill="#000" />
+                <rect x="6" y="2" width="1" height="1" fill="#000" />
+                <rect x="7" y="3" width="1" height="1" fill="#000" />
+                <rect x="8" y="3" width="1" height="1" fill="#000" />
+                <rect x="9" y="2" width="1" height="1" fill="#000" />
+                <rect x="15" y="2" width="1" height="1" fill="#000" />
+
+                <rect x="0" y="3" width="1" height="1" fill="#000" />
+                <rect x="15" y="3" width="1" height="1" fill="#000" />
+
+                <rect x="0" y="4" width="1" height="1" fill="#000" />
+                <rect x="15" y="4" width="1" height="1" fill="#000" />
+
+                <rect x="0" y="5" width="1" height="1" fill="#000" />
+                <rect x="15" y="5" width="1" height="1" fill="#000" />
+
+                <rect x="1" y="6" width="1" height="1" fill="#000" />
+                <rect x="14" y="6" width="1" height="1" fill="#000" />
+
+                <rect x="2" y="7" width="1" height="1" fill="#000" />
+                <rect x="13" y="7" width="1" height="1" fill="#000" />
+
+                <rect x="3" y="8" width="1" height="1" fill="#000" />
+                <rect x="12" y="8" width="1" height="1" fill="#000" />
+
+                <rect x="4" y="9" width="1" height="1" fill="#000" />
+                <rect x="11" y="9" width="1" height="1" fill="#000" />
+
+                <rect x="5" y="10" width="1" height="1" fill="#000" />
+                <rect x="10" y="10" width="1" height="1" fill="#000" />
+
+                <rect x="6" y="11" width="1" height="1" fill="#000" />
+                <rect x="9" y="11" width="1" height="1" fill="#000" />
+
+                <rect x="7" y="12" width="1" height="1" fill="#000" />
+                <rect x="8" y="12" width="1" height="1" fill="#000" />
+
+                <rect x="7" y="13" width="1" height="1" fill="#000" />
+                <rect x="8" y="13" width="1" height="1" fill="#000" />
+
+
+
+
+                <!-- Red fill pixels (top section) -->
+                <rect x="2" y="1" width="1" height="1" fill="#e63946" />
+                <rect x="3" y="1" width="1" height="1" fill="#ff1744" />
+                <rect x="4" y="1" width="1" height="1" fill="#ff1744" />
+                <rect x="11" y="1" width="1" height="1" fill="#ff1744" />
+                <rect x="12" y="1" width="1" height="1" fill="#ff1744" />
+                <rect x="13" y="1" width="1" height="1" fill="#e63946" />
+
+                <!-- Row 2 -->
+                <rect x="1" y="2" width="1" height="1" fill="#e63946" />
+                <rect x="2" y="2" width="1" height="1" fill="#ff1744" />
+                <rect x="3" y="2" width="1" height="1" fill="#ff1744" />
+                <rect x="4" y="2" width="1" height="1" fill="#ff1744" />
+                <rect x="5" y="2" width="1" height="1" fill="#ff1744" />
+                <rect x="10" y="2" width="1" height="1" fill="#ff1744" />
+                <rect x="11" y="2" width="1" height="1" fill="#ff1744" />
+                <rect x="12" y="2" width="1" height="1" fill="#ff1744" />
+                <rect x="13" y="2" width="1" height="1" fill="#ff1744" />
+                <rect x="14" y="2" width="1" height="1" fill="#e63946" />
+
+                <!-- White shine pixel -->
+                <rect x="3" y="3" width="1" height="1" fill="#ffffff" />
+
+                <!-- Row 3 -->
+                <rect x="1" y="3" width="1" height="1" fill="#e63946" />
+                <rect x="2" y="3" width="1" height="1" fill="#ff1744" />
+                <rect x="4" y="3" width="1" height="1" fill="#ff1744" />
+                <rect x="5" y="3" width="1" height="1" fill="#ff1744" />
+                <rect x="6" y="3" width="1" height="1" fill="#ff1744" />
+
+                <rect x="9" y="3" width="1" height="1" fill="#ff1744" />
+                <rect x="10" y="3" width="1" height="1" fill="#ff1744" />
+                <rect x="11" y="3" width="1" height="1" fill="#ff1744" />
+                <rect x="12" y="3" width="1" height="1" fill="#ff1744" />
+                <rect x="13" y="3" width="1" height="1" fill="#ff1744" />
+                <rect x="14" y="3" width="1" height="1" fill="#e63946" />
+
+                <!-- Row 4 - full width -->
+                <rect x="1" y="4" width="1" height="1" fill="#ff1744" />
+                <rect x="2" y="4" width="1" height="1" fill="#ff1744" />
+                <rect x="3" y="4" width="1" height="1" fill="#ff1744" />
+                <rect x="4" y="4" width="1" height="1" fill="#ff5252" />
+                <rect x="5" y="4" width="1" height="1" fill="#ff5252" />
+                <rect x="6" y="4" width="1" height="1" fill="#ff5252" />
+                <rect x="7" y="4" width="1" height="1" fill="#ff5252" />
+                <rect x="8" y="4" width="1" height="1" fill="#ff5252" />
+                <rect x="9" y="4" width="1" height="1" fill="#ff5252" />
+                <rect x="10" y="4" width="1" height="1" fill="#ff5252" />
+                <rect x="11" y="4" width="1" height="1" fill="#ff5252" />
+                <rect x="12" y="4" width="1" height="1" fill="#ff1744" />
+                <rect x="13" y="4" width="1" height="1" fill="#ff1744" />
+                <rect x="14" y="4" width="1" height="1" fill="#ff1744" />
+
+                <!-- Row 5 - starting to narrow -->
+                <rect x="1" y="5" width="1" height="1" fill="#ff1744" />
+                <rect x="2" y="5" width="1" height="1" fill="#ff5252" />
+                <rect x="3" y="5" width="1" height="1" fill="#ff5252" />
+                <rect x="4" y="5" width="1" height="1" fill="#ff6b6b" />
+                <rect x="5" y="5" width="1" height="1" fill="#ff6b6b" />
+                <rect x="6" y="5" width="1" height="1" fill="#ff6b6b" />
+                <rect x="7" y="5" width="1" height="1" fill="#ff6b6b" />
+                <rect x="8" y="5" width="1" height="1" fill="#ff6b6b" />
+                <rect x="9" y="5" width="1" height="1" fill="#ff6b6b" />
+                <rect x="10" y="5" width="1" height="1" fill="#ff6b6b" />
+                <rect x="11" y="5" width="1" height="1" fill="#ff6b6b" />
+                <rect x="12" y="5" width="1" height="1" fill="#ff5252" />
+                <rect x="13" y="5" width="1" height="1" fill="#ff5252" />
+                <rect x="14" y="5" width="1" height="1" fill="#ff1744" />
+
+                <!-- Row 6 -->
+                <rect x="2" y="6" width="1" height="1" fill="#ff5252" />
+                <rect x="3" y="6" width="1" height="1" fill="#ff6b6b" />
+                <rect x="4" y="6" width="1" height="1" fill="#ff8080" />
+                <rect x="5" y="6" width="1" height="1" fill="#ff8080" />
+                <rect x="6" y="6" width="1" height="1" fill="#ff8080" />
+                <rect x="7" y="6" width="1" height="1" fill="#ff8080" />
+                <rect x="8" y="6" width="1" height="1" fill="#ff8080" />
+                <rect x="9" y="6" width="1" height="1" fill="#ff8080" />
+                <rect x="10" y="6" width="1" height="1" fill="#ff8080" />
+                <rect x="11" y="6" width="1" height="1" fill="#ff8080" />
+                <rect x="12" y="6" width="1" height="1" fill="#ff6b6b" />
+                <rect x="13" y="6" width="1" height="1" fill="#ff5252" />
+
+                <!-- Continue narrowing -->
+                <rect x="3" y="7" width="1" height="1" fill="#ff6b6b" />
+                <rect x="4" y="7" width="1" height="1" fill="#ff8080" />
+                <rect x="5" y="7" width="1" height="1" fill="#ff8080" />
+                <rect x="6" y="7" width="1" height="1" fill="#ff8080" />
+                <rect x="7" y="7" width="1" height="1" fill="#ff8080" />
+                <rect x="8" y="7" width="1" height="1" fill="#ff8080" />
+                <rect x="9" y="7" width="1" height="1" fill="#ff8080" />
+                <rect x="10" y="7" width="1" height="1" fill="#ff8080" />
+                <rect x="11" y="7" width="1" height="1" fill="#ff8080" />
+                <rect x="12" y="7" width="1" height="1" fill="#ff6b6b" />
+
+                <rect x="4" y="8" width="1" height="1" fill="#ff8080" />
+                <rect x="5" y="8" width="1" height="1" fill="#ff8080" />
+                <rect x="6" y="8" width="1" height="1" fill="#ff8080" />
+                <rect x="7" y="8" width="1" height="1" fill="#ff8080" />
+                <rect x="8" y="8" width="1" height="1" fill="#ff8080" />
+                <rect x="9" y="8" width="1" height="1" fill="#ff8080" />
+                <rect x="10" y="8" width="1" height="1" fill="#ff8080" />
+                <rect x="11" y="8" width="1" height="1" fill="#ff8080" />
+
+                <rect x="5" y="9" width="1" height="1" fill="#ff8080" />
+                <rect x="6" y="9" width="1" height="1" fill="#ff8080" />
+                <rect x="7" y="9" width="1" height="1" fill="#ff8080" />
+                <rect x="8" y="9" width="1" height="1" fill="#ff8080" />
+                <rect x="9" y="9" width="1" height="1" fill="#ff8080" />
+                <rect x="10" y="9" width="1" height="1" fill="#ff8080" />
+
+                <rect x="6" y="10" width="1" height="1" fill="#ff8080" />
+                <rect x="7" y="10" width="1" height="1" fill="#ff8080" />
+                <rect x="8" y="10" width="1" height="1" fill="#ff8080" />
+                <rect x="9" y="10" width="1" height="1" fill="#ff8080" />
+
+                <rect x="7" y="11" width="1" height="1" fill="#ff8080" />
+                <rect x="8" y="11" width="1" height="1" fill="#ff8080" />
+            </svg>
+        </div>
+        <div class="loading-text">Loading Cuteness...</div>
+    </div>
+
+    <!-- Main Game Container -->
+    <div id="game-container" class="hidden">
+        <!-- Background -->
+        <div class="background-layer">
+            <div class="mountains"></div>
+            <div class="clouds"></div>
+            <div class="ground"></div>
+        </div>
+
+        <!-- Characters -->
+        <div class="scene">
+            <div id="user-avatar" class="avatar">
+                <div class="head-wrapper">
+                    <!-- Photo will go here -->
+                    <div class="head-placeholder"></div>
+                </div>
+                <img src="assets/stickman_body.svg" class="body-stickman-img" alt="Stick Body">
+            </div>
+
+            <div id="host-avatar" class="avatar">
+                <div class="head-wrapper">
+                    <!-- Host photo -->
+                    <!-- INSTRUCTIONS: To add your photo, save it as 'host.jpg' in the 'assets' folder -->
+                    <img src="assets/host.jpg" alt="Host Face" class="host-face" style="object-position: center top;"
+                        onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48Y2lyY2xlIGN4PSI1MCIgY3k9IjUwIiByPSI1MCIgZmlsbD0iI0ZGRDU0RiIvPjxjaXJjbGUgY3g9IjM1IiBjeT0iNDAiIHI9IjUiIGZpbGw9IiMwMDAiLz48Y2lyY2xlIGN4PSI2NSIgY3k9IjQwIiByPSI1IiBmaWxsPSIjMDAwIi8+PHBhdGggZD0iTSAzMCA2NSBRIDUwIDgwIDcwIDY1IiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iNSIgZmlsbD0ibm9uZSIvPjwvc3ZnPg=='">
+                </div>
+                <img src="assets/stickman_body.svg" class="body-stickman-img" alt="Stick Body">
+            </div>
+
+            <!-- Flower (Hidden initially) -->
+            <div id="flower" class="hidden">🌻</div>
+        </div>
+
+        <!-- UI Layer -->
+        <div id="ui-layer">
+            <!-- Intro / Camera Access -->
+            <div id="intro-screen" class="panel">
+                <h1>Welcome to Suju's World!</h1>
+                <p>Before we start, let's see your beautiful face!</p>
+                <div class="camera-preview">
+                    <video id="camera-stream" autoplay playsinline></video>
+                    <canvas id="camera-canvas"></canvas>
+                </div>
+                <button id="capture-btn" class="cute-btn">Take Photo 📸</button>
+                <button id="retake-btn" class="cute-btn hidden">Retake 🔄</button>
+                <button id="start-btn" class="cute-btn hidden">Start Quiz ✨</button>
+            </div>
+
+            <!-- Quiz UI -->
+            <div id="quiz-ui" class="panel hidden">
+                <div class="progress-bar-container">
+                    <div id="progress-bar"></div>
+                </div>
+                <h2 id="question-text">Question goes here?</h2>
+                <div id="options-container" class="options-grid">
+                    <!-- Options injected via JS -->
+                </div>
+            </div>
+
+            <!-- End Screen -->
+            <div id="end-screen" class="panel hidden">
+                <h2>Yay! You passed!</h2>
+                <p>We are soul mates now! 💑</p>
+                <button id="restart-btn" class="cute-btn">Play Again 🔄</button>
+            </div>
+
+            <!-- Custom Toast Notification -->
+            <div id="toast" class="hidden">
+                <span id="toast-message">Message</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
